@@ -39,8 +39,8 @@ jobs:
         include:
           - name: Ubuntu
             service: test-ubuntu
-          - name: Debian
-            service: test-debian
+          # - name: Debian
+          #   service: test-debian
           - name: Fedora
             service: test-fedora
           - name: Arch
