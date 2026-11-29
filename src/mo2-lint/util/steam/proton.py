@@ -22,10 +22,13 @@ def looks_like_proton(proton_path: Path) -> bool:
 def find_proton(libraries: Iterable[Path], proton_version: str) -> Path | None:
     try:
         candidate = Path(proton_version).expanduser()
-        if candidate.exists() and looks_like_proton(candidate):
-            return candidate.resolve()
+        if candidate.is_absolute():
+            if looks_like_proton(candidate):
+                return candidate.resolve()
+            logger.warning(f'"{candidate}" does not look like a Proton installation')
+            return None
     except Exception:
-        pass
+        logger.exception(f'Could not check Proton path "{proton_version}"')
 
     for library_path in libraries:
         # Typical Proton installed under <steam_root>/steamapps/common/<Proton Name>
