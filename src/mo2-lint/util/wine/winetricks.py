@@ -10,6 +10,16 @@ from loguru import logger
 
 from shared.logger import add_loggers, remove_loggers
 
+
+def disable_winebus(env: dict[str, str]) -> None:
+    override = "winebus.sys=d"
+    existing = env.get("WINEDLLOVERRIDES", "")
+    if "winebus" in existing:
+        return  # respect an explicit user setting
+    env["WINEDLLOVERRIDES"] = f"{existing};{override}" if existing else override
+    logger.trace(f"Using WINEDLLOVERRIDES: {env['WINEDLLOVERRIDES']}")
+
+
 found_exec = Path(
     shutil.which("winetricks")
     or Path.home() / ".cache" / "mo2-lint" / "downloads" / "winetricks"
@@ -54,6 +64,7 @@ def run(
     logger.trace(f"Constructed winetricks command: {' '.join(cmd)}")
     env = os.environ.copy()
     env.setdefault("WINEPREFIX", str(prefix))
+    disable_winebus(env)
     logger.trace(f"Using Wine prefix: {prefix}")
 
     remove_loggers()

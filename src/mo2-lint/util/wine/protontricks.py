@@ -11,6 +11,7 @@ from pathlib import Path
 from loguru import logger
 from util import state_file as state
 from util.steam.proton import steam_app_name
+from util.wine.winetricks import disable_winebus
 
 from shared import protontricks_arm64
 
@@ -186,6 +187,7 @@ def run(command: list[str]) -> list[str]:
             ]
 
         env["PYTHONUNBUFFERED"] = "1"
+        disable_winebus(env)
         with subprocess.Popen(
             base_command + args,
             stdout=subprocess.PIPE,
