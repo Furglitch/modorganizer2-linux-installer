@@ -36,6 +36,43 @@ def normalize_path(path: str | Path) -> str:
     return s.replace("\\", "\\\\")
 
 
+ROOTBUILDER_DEFAULT_EXCLUSIONS: list[str] = [
+    "Saves",
+    "Morrowind.ini",
+    "Data",
+    "Data Files",
+]
+
+
+def add_rootbuilder_exclusion(config: configparser.RawConfigParser, entry: str) -> None:
+    """
+    Ensure an entry is present in Root Builder's exclusions list.
+
+    Parameters:
+    -----------
+    config : configparser.RawConfigParser
+        Parsed ModOrganizer.ini.
+    entry : str
+        File or folder name to exclude from Root Builder processing.
+    """
+    key = "RootBuilder\\exclusions"
+    if "Plugins" not in config:
+        config.add_section("Plugins")
+
+    raw = config.get("Plugins", key, fallback=None)
+    if raw is None:
+        entries = list(ROOTBUILDER_DEFAULT_EXCLUSIONS)
+    else:
+        entries = [e for e in raw.strip().strip('"').split(",") if e]
+
+    if entry.lower() in (e.lower() for e in entries):
+        return
+
+    entries.append(entry)
+    config.set("Plugins", key, f'"{",".join(entries)}"')
+    logger.debug(f"Added {entry} to Root Builder exclusions")
+
+
 def update_mo2_ini(
     mo2_instance_path: Path,
     game_executable: str | None = None,
@@ -116,6 +153,10 @@ def update_mo2_ini(
     if theme_stylesheet:
         config.set("Settings", "style", theme_stylesheet)
         logger.debug(f"Set theme stylesheet to: {theme_stylesheet}")
+
+    # --- [Plugins] section ---
+    if (mo2_instance_path / "plugins" / "rootbuilder").is_dir():
+        add_rootbuilder_exclusion(config, "mo2-redirector.exe")
 
     section = config["customExecutables"]
     size = int(section.get("size", 0))
