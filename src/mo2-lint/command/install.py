@@ -164,6 +164,7 @@ def install(
         game_name=var.game_info.display_name,
         game_path=normalize_path(game_path),
         launcher_type=launchers.get(launcher.lower() if launcher else "", ""),
+        first_start=False if var.settings and var.settings.skip_tutorial else None,
     )
 
     install_handler()

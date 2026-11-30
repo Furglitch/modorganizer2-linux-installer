@@ -44,6 +44,7 @@ def update_mo2_ini(
     game_name: str | None = None,
     game_path: str | None = None,
     launcher_type: str | None = None,
+    first_start: bool | None = None,
 ) -> bool:
     """
     Update ModOrganizer.ini with launcher arguments and general game metadata.
@@ -70,6 +71,10 @@ def update_mo2_ini(
         (e.g. "S:\\\\steamapps\\\\common\\\\Enderal Special Edition").
     launcher_type : str, optional
         The launcher/storefront type, e.g. "Steam", "GOG", or "Epic Games".
+    first_start : bool, optional
+        Value for General\\first_start. False stops MO2 from offering its
+        first-launch tutorial (also sets Settings\\category_mappings=false to
+        suppress the category-mapping prompt). Left untouched when None.
 
     Returns:
     --------
@@ -103,6 +108,12 @@ def update_mo2_ini(
         config.set("General", "gamePath", game_path)
     if launcher_type is not None:
         config.set("General", "game_edition", launcher_type)
+    if first_start is not None:
+        config.set("General", "first_start", str(first_start).lower())
+        if not first_start:
+            if "Settings" not in config:
+                config.add_section("Settings")
+            config.set("Settings", "category_mappings", "false")
 
     # --- [customExecutables] section ---
     if "customExecutables" not in config:

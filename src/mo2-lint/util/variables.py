@@ -83,6 +83,7 @@ class InstallerSettings:
     launcher: str | None = None
     theme: str | None = None
     plugins: tuple[str, ...] = field(default_factory=tuple)
+    skip_tutorial: bool = False
     folder_name: str | None = None
     check_updates: bool = True
     refresh_configs: bool = True
@@ -158,6 +159,7 @@ def load_settings(path: Path | None = None):
         launcher=launcher,
         theme=theme,
         plugins=plugins,
+        skip_tutorial=bool(instance.get("skip_tutorial", False)),
         folder_name=folder_name,
         check_updates=installer.get("check_updates", True),
         refresh_configs=installer.get("refresh_configs", True),
@@ -184,6 +186,7 @@ def save_settings(path: Path | None = None):
     instance["launcher"] = settings.launcher or ""
     instance["theme"] = settings.theme or ""
     instance["plugins"] = list(settings.plugins)
+    instance["skip_tutorial"] = settings.skip_tutorial
 
     folders = instance.setdefault("folders", table())
     folders["root_folder"] = str(settings.root_folder) if settings.root_folder else ""
