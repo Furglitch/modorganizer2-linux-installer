@@ -10,6 +10,7 @@ from pathlib import Path
 
 from loguru import logger
 from util import state_file as state
+from util.steam.proton import steam_app_name
 
 from shared import protontricks_arm64
 
@@ -112,9 +113,20 @@ def get_proton_version() -> str | None:
         logger.error("Cannot get proton_version: proton_wrapper is not set")
         return None
 
-    proton_version = state.current_instance.proton_wrapper.proton_version
+    wrapper = state.current_instance.proton_wrapper
+    proton_version = wrapper.proton_version
     if not proton_version:
         logger.error("Cannot get proton_version: proton_version is not set")
+        return proton_version
+
+    app_name = (
+        steam_app_name(Path(wrapper.proton_path)) if wrapper.proton_path else None
+    )
+    if app_name and app_name != proton_version:
+        logger.trace(
+            f'Using Steam app name "{app_name}" for protontricks instead of "{proton_version}"'
+        )
+        return app_name
 
     return proton_version
 

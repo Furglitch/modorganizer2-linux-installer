@@ -51,6 +51,37 @@ def find_proton(libraries: Iterable[Path], proton_version: str) -> Path | None:
     return None
 
 
+def steam_app_name(proton_path: Path) -> str | None:
+    """
+    Determines Steam's app name for the targeted Proton version.
+
+    Protontricks matches the app name rather than the directory name
+
+    Returns
+    -------
+    Optional[str]
+        Steam app name, None if app or manifest not found.
+    """
+
+    common = proton_path.parent
+    steamapps = common.parent
+    if common.name != "common" or steamapps.name != "steamapps":
+        return None
+
+    for manifest_path in sorted(steamapps.glob("appmanifest_*.acf")):
+        try:
+            with open(manifest_path, encoding="utf-8", errors="replace") as fp:
+                app_state = vdf.load(fp).get("AppState", {})
+        except Exception:
+            logger.trace(f"Could not parse {manifest_path}")
+            continue
+
+        if app_state.get("installdir") == proton_path.name:
+            return app_state.get("name") or None
+
+    return None
+
+
 def read_require_tool_appid(proton_path: Path) -> str | None:
     try:
         with open(proton_path / "toolmanifest.vdf") as fp:
