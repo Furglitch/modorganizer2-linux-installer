@@ -37,6 +37,19 @@ STEAM_DIR="/path/to/Steam" mo2-lint install <game> <directory>
 
 When `STEAM_DIR` is set, MO2-LINT uses that directory instead of trying its built-in Steam path list. This is useful for non-standard installs and sandboxed setups such as Flatpak or Snap.
 
+## Non-FHS Environments (NixOS)
+
+On non-FHS distributions such as NixOS, installation can fail when the bundled `protontricks` cannot find `/sbin/ldconfig`. Check the latest log in `~/.cache/mo2-lint/logs/` for the missing path, or rerun the install command with `--log-level TRACE` to see the error in the terminal.
+
+Use `steam-run` to launch MO2-LINT in an FHS environment:
+
+```bash
+steam-run mo2-lint                             # TUI
+steam-run mo2-lint install <game> <directory>  # CLI
+```
+
+If `mo2-lint` is outside your `PATH`, run the command from the download directory and use `./mo2-lint` in place of `mo2-lint`.
+
 ## "Permission Denied"
 
 Check you have write access to the target directory:
