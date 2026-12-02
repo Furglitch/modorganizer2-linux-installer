@@ -20,6 +20,12 @@ def home_dir() -> Path:
     Path
         Wine Z:\\ path to the home directory
     """
+    wine_home = os.environ.get("WINEHOMEDIR", "")
+    wine_home = wine_home.removeprefix("\\??\\")
+    wine_home = wine_home.replace("\\", "/").rstrip("/")
+    if len(wine_home) > 2 and wine_home[1] == ":":
+        return Path(wine_home)
+
     home = os.environ.get("HOME", "").rstrip("/")
     if home.startswith("/"):
         return Path(f"Z:{home}")
@@ -376,7 +382,8 @@ def main(argv: list[str]) -> int:
         logger.debug(f"Running from: {game_dir}")
         logger.trace(
             f"Environment USER: {os.environ.get('USER', 'unknown')}, "
-            f"HOME: {os.environ.get('HOME', 'unknown')}"
+            f"WINEHOMEDIR: {os.environ.get('WINEHOMEDIR', 'unknown')}, "
+            f"resolved home: {home_dir()}"
         )
 
         # Load launcher argument prefixes and split arguments
