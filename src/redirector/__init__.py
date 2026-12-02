@@ -12,10 +12,22 @@ from loguru import logger
 
 from shared.logger import add_loggers, remove_loggers
 
+
+def home_dir() -> Path:
+    """
+    Returns:
+    --------
+    Path
+        Wine Z:\\ path to the home directory
+    """
+    home = os.environ.get("HOME", "").rstrip("/")
+    if home.startswith("/"):
+        return Path(f"Z:{home}")
+    return Path("Z:/home") / os.environ.get("USER", "user")
+
+
 # Running inside Wine/Proton: Z:\ is Linux root, C:\ is prefix
-STATE_FILE = (
-    Path("Z:/home") / os.environ.get("USER", "user") / ".config/mo2-lint/state.json"
-)
+STATE_FILE = home_dir() / ".config/mo2-lint/state.json"
 
 
 def wine_to_posix(wine_path: str | Path) -> Path:
@@ -340,8 +352,7 @@ def main(argv: list[str]) -> int:
     int
         Exit status code
     """
-    user = os.environ.get("USER", "user")
-    log_dir = Path(f"Z:/home/{user}/.cache/mo2-lint/logs")
+    log_dir = home_dir() / ".cache/mo2-lint/logs"
     error_log = log_dir / "redirector.error.log"
 
     console_sink = None
@@ -363,7 +374,10 @@ def main(argv: list[str]) -> int:
     try:
         game_dir = Path.cwd()
         logger.debug(f"Running from: {game_dir}")
-        logger.trace(f"Environment USER: {os.environ.get('USER', 'unknown')}")
+        logger.trace(
+            f"Environment USER: {os.environ.get('USER', 'unknown')}, "
+            f"HOME: {os.environ.get('HOME', 'unknown')}"
+        )
 
         # Load launcher argument prefixes and split arguments
         prefixes = load_launcher_prefixes()
