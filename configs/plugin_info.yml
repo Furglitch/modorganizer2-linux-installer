@@ -12,6 +12,7 @@ plugins:
   grass-precacher: "https://raw.githubusercontent.com/Al12rs/modorganizer-GrassPrecacher/master/manifest.json"
   auto-activator: "https://raw.githubusercontent.com/JonathanFeenstra/modorganizer-auto-activator/main/manifest.json"
   fomod-plus: "https://raw.githubusercontent.com/aglowinthefield/mo2-fomod-plus/refs/heads/main/plugindefinition.json"
+  separator-generator: "https://raw.githubusercontent.com/Furglitch/modorganizer2-separator-generator/refs/heads/main/plugindefinition.json"
 
   # These entries use direct download URLs instead of a manifest
   bg3-plugin:
