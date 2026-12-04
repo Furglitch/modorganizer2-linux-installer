@@ -11,6 +11,7 @@ from pathlib import Path
 from loguru import logger
 from util import state_file as state
 from util.steam.proton import steam_app_name
+from util.wine.winetricks import disable_winebus
 
 from shared import protontricks_arm64
 
@@ -185,28 +186,32 @@ def run(command: list[str]) -> list[str]:
                 ),
             ]
 
-        proc = subprocess.run(
+        env["PYTHONUNBUFFERED"] = "1"
+        disable_winebus(env)
+        with subprocess.Popen(
             base_command + args,
-            check=False,
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
             text=True,
             errors="replace",
+            bufsize=1,
             env=env,
-        )
-        for raw_line in (proc.stdout or "").splitlines() + (
-            proc.stderr or ""
-        ).splitlines():
-            line = raw_line.rstrip("\n")
-            if not line:
-                continue
-            output_lines.append(line)
-            if error_message := error_from_line(line):
-                output_lines.error_message = error_message
-            logger.trace(f"protontricks: {line}")
-            try:
-                log_translation(line)
-            except Exception:
-                logger.exception(f"Error translating protontricks log line: {line}.")
+        ) as proc:
+            assert proc.stdout is not None
+            for raw_line in proc.stdout:
+                line = raw_line.rstrip("\n")
+                if not line:
+                    continue
+                output_lines.append(line)
+                if error_message := error_from_line(line):
+                    output_lines.error_message = error_message
+                logger.trace(f"protontricks: {line}")
+                try:
+                    log_translation(line)
+                except Exception:
+                    logger.exception(
+                        f"Error translating protontricks log line: {line}."
+                    )
 
         logger.debug(f"Finished running protontricks with args: {args}")
         exit_code = proc.returncode if proc.returncode != 0 else None
