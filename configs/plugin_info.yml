@@ -27,7 +27,7 @@ plugins:
     nexus:
       slug: 'site'
       mod_id: 2350
-      file_id: 12842
+      file_id: 13552 # 0.17.33
     file_whitelist:
       paths:
         - "mo2_collection_installer"
