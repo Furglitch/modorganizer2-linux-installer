@@ -60,6 +60,9 @@ class ManageSettings(Screen):
         var.settings.plugins = tuple(
             self.query_one("#settings-plugins", SelectionList).selected
         )
+        var.settings.skip_tutorial = self.query_one(
+            "#settings-skip-tutorial", Checkbox
+        ).value
 
         root_folder = self.query_one("#settings-root-folder", Input).value.strip()
         var.settings.root_folder = (
@@ -126,6 +129,13 @@ class ManageSettings(Screen):
             plugins = SelectionList(*_plugins_list, id="settings-plugins")
             plugins.border_title = "Primary MO2 Plugins"
             yield plugins
+
+            # instance.skip_tutorial
+            yield Checkbox(
+                "Skip MO2 tutorial prompt",
+                var.settings.skip_tutorial,
+                id="settings-skip-tutorial",
+            )
 
             # instance.folders.root_folder
             _value = str(var.settings.root_folder) if var.settings.root_folder else ""

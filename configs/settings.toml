@@ -7,6 +7,7 @@ refresh_configs = true                  # Set false to skip pulling remote confi
 launcher = ''                           # Example: 'steam', 'gog', 'epic'
 theme = ''                              # Example: 'paper-dark'
 plugins = []                            # Example: [ "root-builder", "auto-activator", "fomod-plus", "nxm-collection-dl" ]
+skip_tutorial = false                   # Set true to skip MO2's first-launch tutorial prompt in new instances.
 
 [instance.folders]
 root_folder = '~/Games/mo2-lint'        # Where the instance folder will be created.
