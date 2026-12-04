@@ -41,7 +41,7 @@ When `STEAM_DIR` is set, MO2-LINT uses that directory instead of trying its buil
 
 On non-FHS distributions such as NixOS, installation can fail when the bundled `protontricks` cannot find `/sbin/ldconfig`. Check the latest log in `~/.cache/mo2-lint/logs/` for the missing path, or rerun the install command with `--log-level TRACE` to see the error in the terminal.
 
-Use `steam-run` to launch MO2-LINT in an FHS environment:
+Use `steam-run` to launch MO2-LINT in an FHS environment on a non-FHS distribution:
 
 ```bash
 steam-run mo2-lint                             # TUI
