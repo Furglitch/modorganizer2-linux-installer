@@ -53,6 +53,8 @@ def game_data(instance: int) -> dict:
             The launch option type. Used for Epic and GOG launchers to determine how to launch MO2.
         proton_version : str, optional
             The Proton version. Used for Steam launcher to determine which Proton version to use.
+        proton_path : str, optional
+            The path to the Proton installation directory.
     """
     global instances
     for inst in instances:
@@ -66,6 +68,7 @@ def game_data(instance: int) -> dict:
                 "epic_id": launcher_ids.get("epic", ""),
                 "launch_option_type": inst.get("launch_option_type"),
                 "proton_version": proton_wrapper.get("proton_version", None),
+                "proton_path": proton_wrapper.get("proton_path", None),
             }
             return data
     return {}

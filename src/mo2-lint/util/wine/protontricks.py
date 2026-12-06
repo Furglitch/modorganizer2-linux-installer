@@ -123,11 +123,23 @@ def get_proton_version() -> str | None:
     app_name = (
         steam_app_name(Path(wrapper.proton_path)) if wrapper.proton_path else None
     )
-    if app_name and app_name != proton_version:
-        logger.trace(
-            f'Using Steam app name "{app_name}" for protontricks instead of "{proton_version}"'
-        )
+    if app_name:
+        if app_name != proton_version:
+            logger.trace(
+                f'Using Steam app name "{app_name}" for protontricks instead of "{proton_version}"'
+            )
         return app_name
+
+    if Path(proton_version).expanduser().is_absolute():
+        fallback = (
+            Path(wrapper.proton_path).name
+            if wrapper.proton_path
+            else Path(proton_version).expanduser().name
+        )
+        logger.trace(
+            f'Using Proton directory name "{fallback}" for protontricks instead of path "{proton_version}"'
+        )
+        return fallback
 
     return proton_version
 
@@ -228,6 +240,25 @@ def run(command: list[str]) -> list[str]:
             logger.error(
                 f"protontricks exited with code {exit_code} for args: {args}, error: {error_message}"
             )
+            valid_values_line = next(
+                (
+                    line.strip()
+                    for line in output_lines
+                    if line.strip().startswith("Valid values include:")
+                ),
+                None,
+            )
+            if valid_values_line:
+                passed_proton = env.get("PROTON_VERSION")
+                if passed_proton:
+                    logger.error(
+                        f'PROTON_VERSION="{passed_proton}" was not recognized by protontricks. '
+                        f"{valid_values_line}. Use --proton-version to select a valid Proton installation."
+                    )
+                else:
+                    logger.error(
+                        f"{valid_values_line}. Use --proton-version to select a valid Proton installation."
+                    )
             raise SystemExit(exit_code)
 
         logger.success(f"protontricks command completed successfully: {args}")

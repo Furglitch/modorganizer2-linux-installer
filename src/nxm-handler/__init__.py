@@ -12,6 +12,7 @@ import state_file as state
 from loguru import logger
 
 from shared.logger import add_loggers, remove_loggers
+from shared.proton import steam_app_name
 
 version = "3.0.0"
 
@@ -51,6 +52,7 @@ def get_env(instance_dir: Path) -> dict:
     epic_id = info.get("epic_id", "")
     launch_option_type = info.get("launch_option_type")
     proton_version = info.get("proton_version", None)
+    proton_path = info.get("proton_path", None)
 
     logger.debug(
         f"Loaded instance data - launcher: {launcher}, steam_id: {steam_id}, gog_id: {gog_id}, epic_id: {epic_id}"
@@ -97,6 +99,7 @@ def get_env(instance_dir: Path) -> dict:
         "prefix": prefix,
         "launch_option_type": launch_option_type,
         "proton_version": proton_version,
+        "proton_path": proton_path,
     }
 
 
@@ -192,6 +195,7 @@ def send_url(instance_dir: Path, url: str, env_info: dict) -> None:
     wine = env_info.get("wine")
     prefix = env_info.get("prefix")
     proton_version = env_info.get("proton_version")
+    proton_path = env_info.get("proton_path")
 
     if launcher == "steam":
         # protontricks -c runs this string through a shell, and the URL comes
@@ -201,6 +205,15 @@ def send_url(instance_dir: Path, url: str, env_info: dict) -> None:
             f"wine {shlex.quote(str(handler))} {shlex.quote(url)}",
             str(steam_id),
         ]
+        if proton_path:
+            app_name = steam_app_name(Path(proton_path))
+            if app_name:
+                proton_version = app_name
+            elif proton_version and Path(proton_version).expanduser().is_absolute():
+                proton_version = Path(proton_path).name
+        elif proton_version and Path(proton_version).expanduser().is_absolute():
+            proton_version = Path(proton_version).expanduser().name
+
         env = {}
         if proton_version:
             env["PROTON_VERSION"] = proton_version
