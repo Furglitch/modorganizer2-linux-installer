@@ -1128,7 +1128,7 @@ def load_plugin_info(path: Path | None = None):
 
 # --- #
 
-version: Final = "7.1.2"
+version: Final = "7.1.3"
 """
 Current version of mo2-lint.
 """
