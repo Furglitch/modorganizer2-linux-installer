@@ -16,11 +16,21 @@ If you have downloaded the binary anywhere else, *uninstall it immediately*.
 
 ## 2. Set as Executable
 
-Run the following command to ensure the binary has permissions to run as an executable:
+These examples assume you saved the binary as `mo2-lint` in your Downloads folder. If you used a different folder or filename, replace `"$HOME/Downloads/mo2-lint"` with the actual path to your file in each command.
+
+Make the binary executable:
 
 ```bash
-chmod +x path/to/downloaded/mo2-lint
+chmod +x "$HOME/Downloads/mo2-lint"
 ```
+
+`chmod` normally produces no output on success. To check the permissions, you can run:
+
+```bash
+ls -l "$HOME/Downloads/mo2-lint"
+```
+
+An `x` in the permission string at the start of the line (for example, `-rwxr-xr-x`) indicates execute permission.
 
 ## 3. Install to PATH
 
@@ -40,7 +50,7 @@ echo "$PATH" | tr ':' '\n'
 For example, if `/usr/local/bin` is on your `PATH`, you can move the binary there:
 
 ```bash
-sudo mv path/to/downloaded/mo2-lint /usr/local/bin/mo2-lint
+sudo mv "$HOME/Downloads/mo2-lint" /usr/local/bin/mo2-lint
 ```
 
 ## 4. Run MO2-LINT
@@ -61,6 +71,12 @@ To access the TUI, start `mo2-lint` without any arguments:
 
 ```bash
 mo2-lint
+```
+
+If you skipped the optional PATH installation, launch the TUI directly from your Downloads folder:
+
+```bash
+"$HOME/Downloads/mo2-lint"
 ```
 
 For a complete overview of the TUI layout and processes, check the [TUI Guide].
