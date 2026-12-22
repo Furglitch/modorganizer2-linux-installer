@@ -1061,15 +1061,15 @@ wheels = [
 
 [[package]]
 name = "protontricks"
-version = "1.15.1"
+version = "1.15.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pillow" },
     { name = "vdf" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bd/d8/e31baf68f034a39075eef205bc445a1a976dad888deb1b3407bb0ad9d09c/protontricks-1.15.1.tar.gz", hash = "sha256:d49220e74a9aa0d86d2ad56bf685695b9885cf23a23fec8b699254f5e9e8f571", size = 195656, upload-time = "2026-11-21T14:52:16.714Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/65/aa/81d8d603ec74c9806064d610abb0c2a47687103fa19ee1b55afe09d56be0/protontricks-1.15.2.tar.gz", hash = "sha256:76f922798dc6876b6fb825d15fa4c99d00ec120af8ccdc2afd887c77c9db8c16", size = 195914, upload-time = "2026-11-28T09:58:24.091Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/88/5a/df6061e8b976426f696f3e9e1c3a74aa6f53292a7395f89bb154eb66cffb/protontricks-1.15.1-py3-none-any.whl", hash = "sha256:dbf393dcd647811ee1ff96582daee1606470afe65e48e1ba3fba36ab65b0d61c", size = 83266, upload-time = "2026-11-21T14:52:15.138Z" },
+    { url = "https://files.pythonhosted.org/packages/a6/e3/b524d83777e2ebc0ec267077ab175a2853e8c240738d9dbb136a9c4aff76/protontricks-1.15.2-py3-none-any.whl", hash = "sha256:7951835aa6ca61184915b535aefb59665f56da4a5f4d649057cb2951533288e0", size = 83356, upload-time = "2026-11-28T09:58:22.762Z" },
 ]
 
 [[package]]
